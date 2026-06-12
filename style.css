@@ -1,0 +1,1698 @@
+html, body {
+    margin: 0;
+    min-height: 100%;
+    background: rgb(220,220,220);
+    font-family: sans-serif;
+}
+
+
+
+.hidden {
+    display: none;
+}
+
+h1 {
+    margin: .5em 3%;
+    font-size: 1.6em;
+}
+
+#playoffs #content {
+    overflow: auto;
+    width: 96%;
+    margin: 2%;
+    padding-top: 4%;
+    padding-bottom: 4%;
+    border: solid;
+}
+
+#content img {
+    max-width: 100%;
+}
+
+#teamLogo {
+    max-width: 100px;
+    display: block;
+    margin-top: .5em;
+    float: left;
+}
+
+#content h2 {
+    margin-top: 0;
+    font-size: 1.3em;
+}
+
+.sideContent h2 {
+    margin: 0;
+    margin-bottom: .75em;
+}
+
+h2 span.small {
+    font-size: small;
+    vertical-align: middle;
+}
+
+section a, #scoreboardTabs a {
+    color: rgb(0, 97, 170);
+    text-decoration: none;
+    display: inline-block;
+    vertical-align: text-top;
+    position: relative;
+}
+
+    section a:after, #scoreboardTabs a:after {
+        content: "";
+        display: block;
+        border: solid .5px;
+        transform: scaleX(0);
+        transition: transform 200ms;
+        position: absolute;
+        bottom: 0px;
+        left: 0;
+        width: 100%;
+    }
+
+body:not(#news) #rightSidebarPanel a:after, #teams dl a:after, .social a:after {
+    content: unset;
+}
+
+section a:hover:after, #scoreboardTabs a:hover:after {
+    transform: scaleX(1);
+}
+
+.small {
+    font-size: .86em;
+}
+
+header {
+    position: relative;
+}
+
+#news header:after {
+    content: "";
+    display: block;
+    width: 2.5em;
+    position: absolute;
+    height: 100px;
+    background: linear-gradient(rgb(255,235,60),rgba(255, 235, 60, 1), rgba(255,235,60,.25));
+    bottom: -100px;
+    left: 49%;
+    box-shadow: 8px -3px 4px -7px rgba(0,0,0,.5);
+    z-index: 10;
+}
+
+header nav {
+    vertical-align: bottom;
+    padding: 6.5em 0 2vw 0;
+    margin-left: -.1vw;
+    font-weight: bold;
+    border-bottom-left-radius: 5vw;
+    border-bottom-right-radius: 5vw;
+    border: solid 2.5em rgb(255,235,60);
+    border-top: none;
+    min-height: 12em;
+    width: 86%;
+    margin: auto;
+    margin-top: -15em;
+    box-shadow: 5px 6px 10px -6px;
+    position: relative;
+}
+
+    header nav a {
+        color: black;
+        text-decoration: none;
+        display: block;
+        font-size: .9em;
+    }
+
+    header nav ul {
+        list-style-type: none;
+        padding: 0;
+    }
+
+#news h1 {
+    visibility: hidden;
+}
+
+#scoreboardTabs .league table tr:not(:first-of-type) td {
+    border-bottom: solid 2px rgba(100,100,100,.3);
+    padding: 4px;
+}
+
+.ad {
+    text-align: center;
+    max-width: 100%;
+    margin: 1.5em auto;
+    overflow: hidden;
+    position: relative;
+    z-index: 1000;
+}
+
+header .ad {
+    max-width: 80%
+}
+
+body:not(#news) #page-container {
+    overflow: hidden;
+    margin-top: 1em;
+}
+
+#news #page-container {
+    margin-top: 2.5em;
+}
+
+#news #scoreboardTabs {
+    background: rgb(240,240,240);
+    box-shadow: 2px 2px 8px 2px rgba(150,150,150,.8);
+    padding: 10px 0;
+    text-align: center;
+    font-size: .75em;
+}
+
+#news .league th:nth-of-type(1), .league th:nth-of-type(5) {
+    width: 15%;
+}
+
+#news .league th:nth-of-type(2), .league th:nth-of-type(4) {
+    width: 35%;
+}
+
+div#scoreboardTabs table td {
+    padding: 0 6px;
+}
+
+body:not(#news) #rightSidebarPanel .sideContent {
+    background: rgb(0,97,170);
+    color: white;
+    border: solid 2px;
+    box-shadow: 2px 2px 10px 0px rgba(0,0,0,.6);
+    padding: .5em;
+    overflow: hidden;
+}
+
+#leftSidebarPanel {
+    border-right-width: 4px;
+    width: 56%;
+    display: inline-block;
+}
+
+body:not(#playoffs) #rightSidebarPanel {
+    border-left-width: 4px;
+    width: 38%;
+    float: right;
+}
+
+#playoffs #rightSidebarPanel {
+    max-width: 500px;
+}
+
+body:not(#news) #rightSidebarPanel a {
+    color: white;
+}
+
+.sideContent dt {
+    font-weight: bold;
+    float: left;
+    clear: both;
+    margin-right: 3px;
+}
+
+.sideContent dt, .sideContent dd {
+    line-height: 1.5em;
+}
+
+.sideContent dd {
+    margin: 0;
+    float: left;
+    clear: right;
+}
+
+#scoreboardTabs .teams {
+    display: table;
+    width: 94%;
+    text-align: center;
+    border-spacing: 9px;
+    background: rgb(100,100,100);
+    box-shadow: 0px 0px 0px 3px rgb(50,50,50);
+    margin: auto;
+    margin-bottom: 1em;
+}
+
+    #scoreboardTabs .teams a {
+        color: black;
+        text-decoration: none;
+        background: rgb(200,200,200);
+        padding: 3px;
+        display: block;
+        transition: background 200ms;
+        -webkit-transition: background 200ms;
+        -moz-transition: background 200ms;
+        -ms-transition: background 200ms;
+        -o-transition: background 200ms;
+    }
+
+        #scoreboardTabs .teams a.current {
+            background: white;
+        }
+
+#scoreboardTabs ul {
+    margin: 0;
+    padding: 0;
+    display: table-row;
+    list-style-type: none;
+}
+
+    #scoreboardTabs ul li {
+        display: table-cell;
+    }
+
+#scoreboardTabs div {
+    margin-top: 1em;
+}
+
+.top {
+    width: 49%;
+    display: inline-block;
+    margin-bottom: 1em;
+    position: relative;
+}
+
+    .top img {
+        width: 100%;
+    }
+
+    .top:first-of-type {
+        width: 100%;
+    }
+
+    .top cite {
+        position: absolute;
+        width: 96%;
+        left: 0;
+        bottom: 0;
+        padding: .8em 2%;
+        background: rgba(100,100,100,.8);
+        font-style: normal;
+    }
+
+#content .top a {
+    color: white;
+    width: 100%;
+}
+
+#content table {
+    font-size: .9em;
+}
+.watermarkTableBg {
+    width: 100%;
+    text-align: left;
+    background-image: white url('../images/watermark-GI.png') repeat;
+    border-collapse: collapse;
+}
+
+.watermarkTableBg td, .watermarkTableBg th {
+    border: 2px solid black;
+    padding: 5px;
+}
+
+.newsItem {
+    border: solid 1px;
+    padding: 8px;
+    margin-bottom: 1em;
+    background: white;
+    box-shadow: 4px 4px 3px rgba(100,100,100,.5);
+}
+
+    .newsItem h2, .newsItem p {
+        margin: 0;
+    }
+
+    .newsItem h2 {
+        margin-bottom: .5em;
+    }
+
+.alpha a {
+    display: inline-block;
+    margin: 6px;
+}
+
+#teams dl {
+    margin: 0;
+    margin-top: 1em;
+    text-align: center;
+}
+
+    #teams dl dt {
+        text-align: center;
+        font-size: 1.33em;
+        margin: 1em 0;
+    }
+
+    #teams dl dd {
+        display: inline-block;
+        margin: 1%;
+    }
+
+        #teams dl dd a {
+            display: block;
+            border: solid 2px;
+            padding: 5px;
+            color: rgb(34, 178, 76);
+            background: white;
+            text-decoration: none;
+            transition: box-shadow 100ms;
+            box-shadow: 3px 3px 3px rgba(34, 178, 76,.8);
+        }
+
+        #teams dl dd:hover a {
+            box-shadow: 0px 0px 0 .5px;
+        }
+
+#content .alpha {
+    text-align: center;
+}
+
+    #content .alpha a {
+        margin: 0 3px;
+        padding: 3px;
+        padding-bottom: 0;
+        font-size: 1.25em;
+        transform: scale(1);
+        transition: color 600ms, transform 300ms;
+    }
+
+        #content .alpha a.activeLetter {
+            color: black;
+            transform: scale(1.5);
+        }
+
+dl.animated:not(.active):before {
+    content: "Select a letter above to view schools starting with that letter";
+}
+
+#teams dl.animated dt {
+    display: none;
+    opacity: 0;
+    transition: opacity 600ms, width 400ms;
+    height: 0;
+    width: 0;
+    width: 0;
+    overflow: hidden;
+    margin: 0;
+}
+
+#teams dl.animated dd {
+    height: 0;
+    width: 0;
+    transition: transform 300ms;
+    overflow: hidden;
+    display: inline-block;
+    margin: 0;
+    transform: scale(0);
+}
+
+    #teams dl.animated dt.show, #teams dl.animated dd.show {
+        transform: scale(1);
+        height: unset;
+        width: unset;
+        overflow: unset;
+    }
+
+#teams dl.animated dt.show {
+    opacity: 1;
+    width: 100%;
+}
+
+#teams dl.animated dd.show {
+    margin: 1%;
+}
+
+#years {
+    margin: 1em 0;
+}
+
+.sideContent #years a, #rightSidebarPanel span.current, .section a {
+    text-decoration: none;
+    border: solid 2px white;
+    border-radius: 25%;
+    padding: 5px;
+    margin: 5px;
+    display: inline-block;
+    transition: border-radius 150ms, background 150ms, color 150ms;
+    color: white;
+    vertical-align: middle;
+}
+
+    body:not(#news) #years a:hover, #rightSidebarPanel span.current, .section a:hover {
+        background: white;
+        border-color: white;
+        color: rgb(0,97,170) !important;
+        border-radius: 50%;
+    }
+
+
+#rightSidebarPanel span.current {
+    opacity: .75;
+    line-height: 1em;
+}
+
+#content table {
+    width: 100%;
+    border-collapse: collapse;
+    border: solid 2px;
+    margin-bottom: 2em;
+    box-shadow: 2px 2px 6px 0px rgba(0,0,0,.6);
+
+}
+#content tr:nth-child(odd) {
+    background-color: lightgrey;
+}
+
+#content table tr > * {
+    border: solid 1px;
+}
+
+#content table tbody tr td {
+    padding: 6px 3px;
+    line-height: 1em;
+    vertical-align: middle;
+    max-height: 100%;
+       
+}
+
+#content table tbody , #content table thead tr th {
+    background: white;
+    padding: 3px;
+}
+
+#content table tr:nth-child(odd) {
+    background-color: lightgrey;
+}
+
+table#standings th {
+    font-weight: normal;
+    border-color: black !important;
+    transition: background 200ms, color 200ms;
+    -webkit-transition: background 200ms, color 200ms;
+    -moz-transition: background 200ms, color 200ms;
+    -ms-transition: background 200ms, color 200ms;
+    -o-transition: background 200ms, color 200ms;
+}
+
+table#standings th:not(:first-of-type) {
+    cursor: pointer;
+}
+
+table#standings th:not(:first-of-type):hover {
+    background: rgba(0,97,170,.5) !important;
+}
+
+table#standings th.sorted {
+    font-weight: bold;
+    background: rgba(0,97,170,1) !important;
+    color: white;
+    border-color: black !important;
+}
+table#standings tbody {
+    text-align: center;
+    background: white;
+}
+
+#table#standings tr:nth-child(odd) {
+    background-color: lightgrey;
+}
+
+#standings table tbody tr td:nth-of-type(n+2) {
+    text-align: center;
+}
+
+#school-detail table tbody tr td:not(:nth-of-type(2)):not(:nth-of-type(3)) {
+    text-align: center;
+}
+
+div#viewPrevious {
+    overflow: hidden;
+    margin-top: 1.5em;
+}
+
+#standings #rightSidebarPanel .sideContent > a {
+    margin-bottom: .5em;
+    /* display: block; */
+}
+
+    #standings #rightSidebarPanel .sideContent > a:before {
+        content: "|";
+        margin: 0 3px
+    }
+
+.sideContent .section {
+    margin-bottom: .5em;
+    text-align: left;
+}
+
+    .sideContent .section div {
+        overflow: hidden;
+        line-height: 1.5em;
+    }
+
+#powerpoints .sideContent .section div {
+    margin: .5em 0;
+}
+
+.sideContent .section div a, .sideContent .section div span, #playoffs .sideContent .section a {
+    padding: .1em .4em;
+    margin: .25em;
+    border: solid 1px;
+    min-width: 1em;
+    text-align: center;
+}
+
+#viewPrevious ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    display: block;
+    width: 100%;
+}
+
+    #viewPrevious ul li {
+        display: inline-block;
+        text-align: center;
+        padding: 0 5px;
+        margin-bottom: 1em;
+    }
+
+        #viewPrevious ul li a:before {
+            content: "";
+            display: block;
+            text-align: center;
+            color: rgb(0, 97, 170);
+            border: solid 1px;
+            width: .75em;
+            height: .75em;
+            margin: auto;
+            border-radius: 50%;
+            background: rgba(255,255,255,0);
+            margin-bottom: .5em;
+        }
+
+        #viewPrevious ul li a:hover:before {
+            background: rgba(255,255,255,1);
+        }
+
+footer {
+    text-align: center;
+    margin-top: 1em;
+}
+
+    footer span {
+        font-weight: bold;
+    }
+
+        footer span a {
+            color: black;
+            text-decoration: none;
+        }
+
+    footer img {
+        display: block;
+        margin: 1em auto;
+    }
+
+.social {
+    margin: 1em 0;
+    text-align: center;
+}
+
+.sideContent .social {
+    margin-top: -4.25em;
+}
+
+#facebook svg path {
+    fill: rgb(59, 89, 152);
+}
+
+.social a {
+    display: inline-block;
+    margin-left: 10px;
+}
+
+    .social a svg {
+        transform: scale(.8);
+        transition: transform 200ms;
+    }
+
+    .social a:hover svg {
+        transform: scale(1);
+    }
+
+.scoreTop {
+    float: right;
+    margin-top: 7px;
+}
+
+.scoreBottom {
+    float: right;
+    margin-top: 4px;
+}
+
+#bracket {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    grid-template-rows: repeat(9, auto);
+    font-size: .85em;
+    min-width: 300px;
+    width: 100%;
+}
+
+    #bracket.first, #bracket.final {
+        grid-template-columns: repeat(1, auto);
+    }
+
+    #bracket.second {
+        grid-template-columns: repeat(2, auto);
+    }
+
+    #bracket.third {
+        grid-template-rows: repeat(9,9fr);
+        min-width: 850px;
+    }
+
+    #bracket.fourth {
+        grid-template-rows: repeat(15,9fr);
+        min-width: 850px;
+    }
+
+    #bracket > div {
+        border: solid 1px;
+        background: white;
+        padding: 2%;
+        vertical-align: middle;
+    }
+
+section #bracket > div > a, section #bracket > div > span {
+    display: inline;
+    margin: 3px 0;
+}
+
+#bracket > div > div:first-of-type:after {
+    content: "";
+    display: block;
+    border-bottom: solid 2px rgba(0,0,0,.4);
+    width: 100%;
+    margin-bottom: .5em;
+    padding-bottom: .5em;
+/*    grid-gap: 10px;
+    grid-template-columns: repeat(6, 150px);
+    grid-template-rows: repeat( 6, 150px);*/
+}
+
+div[class*=final] .winner {
+    font-weight: bold;
+}
+
+#bracket span.seed:before {
+    content: "Seed: ";
+}
+
+#bracket .game img {
+    width: 2em;
+    margin-right: 8px;
+    vertical-align: middle;
+    max-height: 26px;
+}
+
+/*negative margins push games closer together*/
+#bracket .game {
+    margin: -1.5em 5%;
+    align-self: center;
+}
+
+#bracket.fourth .game {
+    margin: -1.1em 5%;
+    align-self: center;
+}
+
+#bracket .game.first1 {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+#bracket .game.first2 {
+    grid-column: 1;
+    grid-row: 3;
+}
+
+#bracket .game.first3 {
+    grid-column: 1;
+    grid-row: 7;
+}
+
+#bracket .game.first4 {
+    grid-column: 1;
+    grid-row: 9;
+}
+
+#bracket .game.first5 {
+    grid-column: 1;
+    grid-row: 11;
+}
+
+#bracket .game.first6 {
+    grid-column: 1;
+    grid-row: 13;
+}
+
+#bracket .game.first7 {
+    grid-column: 1;
+    grid-row: 16;
+}
+
+#bracket .game.first8 {
+    grid-column: 1;
+    grid-row: 18;
+}
+
+/* alternate version of first round for larger brackets*/
+
+#bracket.fourth .game.first3 {
+    grid-column: 1;
+    grid-row: 5;
+}
+
+#bracket.fourth .game.first4 {
+    grid-column: 1;
+    grid-row: 7;
+}
+
+#bracket.fourth .game.first5 {
+    grid-column: 1;
+    grid-row: 9;
+}
+
+#bracket.fourth .game.first6 {
+    grid-column: 1;
+    grid-row: 11;
+}
+
+#bracket.fourth .game.first7 {
+    grid-column: 1;
+    grid-row: 13;
+}
+
+#bracket.fourth .game.first8 {
+    grid-column: 1;
+    grid-row: 15;
+}
+
+/* second round*/
+#bracket .game.second1 {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+#bracket .game.second2 {
+    grid-column: 2;
+    grid-row: 8;
+}
+
+#bracket .game.second3 {
+    grid-column: 2;
+    grid-row: 6;
+}
+#bracket .game.second4 {
+    grid-column: 2;
+    grid-row: 8;
+}
+
+#bracket .game.second5 {
+    grid-column: 2;
+    grid-row: 10;
+}
+
+#bracket .game.third1 {
+    grid-column: 3;
+    grid-row: 5;
+}
+
+#bracket .game.third2 {
+    grid-column: 3;
+    grid-row: 9;
+}
+
+#bracket .game.fourth1 {
+    grid-column: 4;
+    grid-row: 7;
+}
+
+#bracket .game.fourth2 {
+    grid-column: 4;
+    grid-row: 9;
+}
+#bracket .game.final1 {
+    grid-column: 5;
+    grid-row: 3;
+}
+
+#bracket.third .game.final1 {
+    grid-column: 5;
+    grid-row: 7;
+}
+/* alternate version of second round for larger brackets*/
+
+#bracket.fourth .game.second2 {
+    grid-column: 2;
+    grid-row: 6;
+}
+
+#bracket.fourth .game.second3 {
+    grid-column: 2;
+    grid-row: 10;
+}
+
+#bracket.fourth .game.second4 {
+    grid-column: 2;
+    grid-row: 14;
+}
+
+/* alternate version of third round for larger brackets*/
+#bracket.fourth .game.third1 {
+    grid-column: 3;
+    grid-row: 4;
+}
+
+#bracket.fourth .game.third2 {
+    grid-column: 3;
+    grid-row: 12;
+}
+
+/* alternate version of final round for larger brackets*/
+#bracket.fourth .game.fourth1 {
+    grid-column: 4;
+    grid-row: 8;
+}
+
+
+/*special cases for uneven playoffs*/
+/*format = {round}_SP{num teams}_{sequence number}*/
+
+#bracket .game.first_SP6_1 {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+#bracket .game.first_SP6_2 {
+    grid-column: 1;
+    grid-row: 4;
+}
+
+#bracket .game.second_SP6_1 {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+#bracket .game.second_SP6_2 {
+    grid-column: 2;
+    grid-row: 5;
+}
+
+#bracket .game.third_SP6_1 {
+    grid-column: 3;
+    grid-row: 3;
+}
+
+/*special case 7*/
+
+#bracket .game.first_SP7_1 {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+#bracket .game.first_SP7_2 {
+    margin-top: 10%;
+    grid-column: 1;
+    grid-row: 4;
+}
+
+#bracket .game.first_SP7_3 {
+    grid-column: 1;
+    grid-row: 9;
+}
+
+#bracket .game.second_SP7_1 {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+#bracket .game.second_SP7_2 {
+    grid-column: 2;
+    grid-row: 5;
+}
+
+#bracket .game.third_SP7_1 {
+    margin-top: 10%;
+    grid-column: 3;
+    grid-row: 3;
+}
+
+/*special case 10*/
+
+#bracket .game[class *= SP10] {
+    margin: -1em 5%;
+}
+
+#bracket .game.first_SP10_1 {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+#bracket .game.first_SP10_2 {
+    grid-column: 1;
+    grid-row: 8;
+}
+
+#bracket .game.second_SP10_1 {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+#bracket .game.second_SP10_2 {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+#bracket .game.second_SP10_3 {
+    grid-column: 2;
+    grid-row: 7;
+}
+
+#bracket .game.second_SP10_4 {
+    grid-column: 2;
+    grid-row: 9;
+}
+
+#bracket .game.third_SP10_1 {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+#bracket .game.third_SP10_2 {
+    grid-column: 3;
+    grid-row: 8;
+}
+
+#bracket .game.fourth_SP10_1 {
+    grid-column: 4;
+    grid-row: 5;
+}
+
+/*special case 13*/
+
+#bracket .game[class *= SP13] {
+    margin: -1.2em 5%;
+}
+
+#bracket .game.first_SP13_1 {
+    grid-column: 1;
+    grid-row: 2;
+    margin-bottom: auto;
+}
+
+#bracket .game.first_SP13_2 {
+    grid-column: 1;
+    grid-row: 4;
+    margin-bottom: auto;
+}
+
+#bracket .game.first_SP13_3 {
+    grid-column: 1;
+    grid-row: 6;
+    margin-bottom: 30%;
+}
+
+#bracket .game.first_SP13_4 {
+    grid-column: 1;
+    grid-row: 10;
+}
+
+#bracket .game.first_SP13_5 {
+    grid-column: 1;
+    grid-row: 12;
+}
+
+#bracket .game.second_SP13_1 {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+#bracket .game.second_SP13_2 {
+    grid-column: 2;
+    grid-row: 5;
+}
+
+#bracket .game.second_SP13_3 {
+    grid-column: 2;
+    grid-row: 7;
+}
+
+#bracket .game.second_SP13_4 {
+    grid-column: 2;
+    grid-row: 13;
+}
+
+#bracket .game.third_SP13_1 {
+    grid-column: 3;
+    grid-row: 3;
+}
+
+#bracket .game.third_SP13_2 {
+    grid-column: 3;
+    grid-row: 11;
+}
+
+#bracket .game.fourth_SP13_1 {
+    grid-column: 4;
+    grid-row: 7;
+    margin-top: -7em;
+    margin-bottom: auto;
+}
+
+/*special case 14*/
+
+#bracket .game[class *= SP14][class *= first] {
+    margin: 0.5em 5%;
+}
+
+#bracket .game[class *= SP14] {
+    margin: -2.2em 5%;
+}
+
+#bracket .game.first_SP14_1 {
+    grid-column: 1;
+    grid-row: 2;
+    margin-bottom: auto;
+}
+
+#bracket .game.first_SP14_2 {
+    grid-column: 1;
+    grid-row: 4;
+    margin-bottom: auto;
+}
+
+#bracket .game.first_SP14_3 {
+    grid-column: 1;
+    grid-row: 6;
+    margin-bottom: 30%;
+}
+
+#bracket .game.first_SP14_4 {
+    grid-column: 1;
+    grid-row: 10;
+}
+
+#bracket .game.first_SP14_5 {
+    grid-column: 1;
+    grid-row: 12;
+}
+
+#bracket .game.first_SP14_6 {
+    grid-column: 1;
+    grid-row: 14;
+}
+
+#bracket .game.second_SP14_1 {
+    grid-column: 2;
+    grid-row: 1;
+    margin-bottom: -3em;
+}
+
+#bracket .game.second_SP14_2 {
+    grid-column: 2;
+    grid-row: 5;
+}
+
+#bracket .game.second_SP14_3 {
+    grid-column: 2;
+    grid-row: 11;
+}
+
+#bracket .game.second_SP14_4 {
+    grid-column: 2;
+    grid-row: 15;
+    margin-top: -3em;
+}
+
+#bracket .game.third_SP14_1 {
+    grid-column: 3;
+    grid-row: 3;
+}
+
+#bracket .game.third_SP14_2 {
+    grid-column: 3;
+    grid-row: 13;
+}
+
+#bracket .game.fourth_SP14_1 {
+    grid-column: 4;
+    grid-row: 7;
+    margin-bottom: auto;
+}
+
+#bracket .first1high {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+}
+
+#bracket .first1low {
+    grid-column: 1;
+    grid-row: 3 / span 2;
+}
+
+#bracket .first4high {
+    grid-column: 1;
+    grid-row: -1 / span 2;
+}
+
+#bracket .first4low {
+    grid-column: 1;
+    grid-row: -3 / span 2;
+}
+
+#bracket .first2high {
+    grid-column: -1;
+    grid-row: -1 / span 2;
+}
+
+#bracket .first2low {
+    grid-column: -1;
+    grid-row: -3 / span 2;
+}
+
+#bracket .first3high {
+    grid-column: -1;
+    grid-row: 1 / span 2;
+}
+
+#bracket .first3low {
+    grid-column: -1;
+    grid-row: 3 / span 2;
+}
+
+#bracket .second1high.seed1, #bracket .second1high.seed8, #bracket .second2high.seed1, #bracket .second2high.seed8 {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+}
+
+#bracket .second1low.seed4, #bracket .second1low.seed5, .second2low.seed4, #bracket .second2low.seed5 {
+    grid-column: 2;
+    grid-row: -2 / span 2;
+}
+
+#bracket .second2high {
+    grid-column: 4;
+    grid-row: -2 / span 2;
+}
+
+#bracket .second2low {
+    grid-column: 4;
+    grid-row: 2 / span 2;
+}
+
+    #bracket .second1high.seed3, #bracket .second1high.seed6, #bracket .second1low.seed3, #bracket .second1low.seed6, #bracket .second2high.seed3, #bracket .second2high.seed6, #bracket .second2low.seed3, #bracket .second2low.seed6 {
+        grid-column: 4;
+        grid-row: 2 / span 2;
+    }
+
+    #bracket .second1high.seed2, #bracket .second1high.seed7, #bracket .second1low.seed2, #bracket .second1low.seed7, #bracket .second2high.seed2, #bracket .second2high.seed7, #bracket .second2low.seed2, #bracket .second2low.seed7 {
+        grid-column: 4;
+        grid-row: -2 / span 2;
+    }
+
+#bracket .final1high {
+    grid-column: 3;
+    grid-row: 4 / span 2;
+}
+
+#bracket .final1low {
+    grid-column: 3;
+    grid-row: 6 / span 2;
+}
+
+#playoffs #rightSidebarPanel select, #playoffs #rightSidebarPanel input {
+    display: block;
+    margin: 1em 0;
+}
+
+img#sponsorLogo {
+    width: 100%;
+    max-width: 225px;
+    margin: auto;
+}
+
+@media screen and (min-width: 500px) {
+    h1 {
+        width: 46%;
+        margin: 0;
+        padding: 1em 2% 1em 0%;
+        margin-left: 3%;
+        /* margin-bottom: 2vw; */
+        border-right: solid 1em rgb(255,235,60);
+        -webkit-border-image: -webkit-gradient(linear, 0 0, 0 100%, from(rgb(255,235,60)), to(rgba(0, 0, 0, 0))) 1 100%;
+        -webkit-border-image: -webkit-linear-gradient(rgb(255,235,60) 50%, rgba(0, 0, 0, 0)) 1 100%;
+        -moz-border-image: -moz-linear-gradient(rgb(255,235,60) 50%, rgba(0, 0, 0, 0)) 1 100%;
+        -o-border-image: -o-linear-gradient(rgb(255,235,60) 50%, rgba(0, 0, 0, 0)) 1 100%;
+        border-image: linear-gradient(to bottom, rgb(255,235,60) 50%, rgba(0, 0, 0, 0)) 1 100%;
+        box-shadow: 10px 0px 10px -10px;
+        position: relative;
+        z-index: 100;
+        border-width: 0 1em 0 0;
+    }
+
+    body:not(#news) #rightSidebarPanel .sideContentContainer {
+        /* transform: skew(-18deg); */
+    }
+
+        body:not(#news) #rightSidebarPanel .sideContentContainer > * {
+            /* transform: skew(18deg); */
+        }
+
+    body:not(#news) .sideContentContainer {
+        width: 100%;
+    }
+}
+
+div#leftSidebarPanel .sideContentContainer {
+    background: none;
+    color: black !important;
+    border: none;
+    box-shadow: none;
+}
+
+    div#leftSidebarPanel .sideContentContainer img + div {
+        margin: 0;
+        margin-left: 108px;
+    }
+
+.sideContentContainer dl {
+    margin: 0;
+    overflow: hidden;
+}
+
+#powerpoints table tbody td:nth-of-type(n+3) {
+    text-align: center;
+}
+
+@media screen and (min-width: 850px) {
+    html {
+        background: linear-gradient( rgb(1, 98, 170), rgb(150,150,150), rgb(150,150,150));
+    }
+
+    body {
+        max-width: 1000px;
+        margin: 1em auto;
+        box-shadow: 4px 4px 12px 0px rgb(90, 90, 90);
+        padding-top: 1em;
+        padding-bottom: 1em;
+    }
+
+    nav img {
+        width: 100%;
+    }
+
+    header nav a {
+        color: black;
+        text-decoration: none;
+        display: block;
+        transform: scale(.9);
+        transition: transform 150ms;
+        font-size: .9em;
+        -webkit-transition: scale(.9);
+        -webkit-font-smoothing: antialiased;
+    }
+
+        header nav a:hover {
+            transform: scale(1.05);
+        }
+
+    a.home {
+        position: absolute;
+        bottom: -20%;
+        left: 40.5%;
+        z-index: 1000;
+        width: 18%;
+        transform: scale(1);
+    }
+
+        a.home:hover {
+            transform: scale(1.2);
+        }
+
+    header nav ul {
+        display: table;
+        width: 100%;
+        margin: 0;
+        position: absolute;
+        bottom: -14%;
+        z-index: 11;
+        font-size: .9em;
+        min-height: 3em;
+    }
+
+        header nav ul li {
+            display: table-cell;
+            width: 20%;
+            text-align: center;
+            vertical-align: middle;
+            height: 3em;
+        }
+
+    body:not(#news) #rightSidebarPanel .sideContentContainer {
+        width: 96%;
+        margin-right: 3%;
+    }
+
+    div#sidebarContainer {
+        display: table;
+        width: 100%;
+        vertical-align: top;
+    }
+
+    #news #rightSidebarPanel {
+        margin-right: 1%;
+        max-width: 48%;
+        padding: 4px 8px;
+    }
+
+        #news #rightSidebarPanel h2 {
+            text-align: center;
+        }
+
+    body:not(#news) #rightSidebarPanel .sideContent {
+        margin-right: 54%;
+        margin-left: 5%;
+    }
+
+    body:not(#playoffs) #sidebarContainer #rightSidebarPanel, #sidebarContainer #leftSidebarPanel {
+        display: table-cell;
+        vertical-align: top;
+        float: unset;
+    }
+
+    #school-detail #sidebarContainer #leftSidebarPanel {
+        width: 64%;
+    }
+
+    #leftSidebarPanel .sideContent {
+        margin-right: 6%;
+    }
+
+    #results table th:nth-of-type(2), #results table th:nth-of-type(3) {
+        width: 30%;
+    }
+
+    #results table th:first-of-type, #results table th:last-of-type, #results table th:nth-of-type(4) {
+        width: 10%;
+    }
+
+    #powerpoints table tbody td:nth-of-type(2) {
+        width: 50%;
+    }
+
+    body:not(#news) #rightSidebarPanel .sideContent {
+        margin: 0;
+    }
+
+    body:not(#news) #leftSidebarPanel .sideContent {
+        text-align: left;
+        margin-left: 3%;
+        overflow: hidden;
+    }
+
+    #rightSidebarPanel .ad {
+        margin-right: 1em;
+    }
+
+
+    .ad + .contentArea {
+        max-width: 72%;
+    }
+
+    #teams #content {
+        width: 96%;
+    }
+
+    #sidebarContainer + #content {
+        width: 96%;
+        margin: auto;
+    }
+
+    div#content .ad {
+        float: right;
+        max-width: 25% !important;
+        overflow-x: scroll;
+    }
+
+    #results table th, #results table td {
+        padding: 5px
+    }
+
+        #results table td:last-of-type {
+            width: 20%;
+        }
+
+    .top:nth-of-type(2n+3) {
+        margin-left: 2%;
+    }
+
+    footer span:not(:first-of-type):before {
+        content: " | ";
+    }
+}
+
+@media screen and (max-width: 849px) {
+    header .ad {
+        margin: auto;
+    }
+
+    header nav {
+        padding-top: 2em;
+        margin-top: 0.25em;
+        border-width: 5vw;
+    }
+
+    header:after {
+        width: 5vw;
+    }
+
+    nav img {
+        width: 94%;
+        max-width: 300px;
+        margin: auto;
+        display: block;
+    }
+
+    header nav ul li {
+        text-align: center;
+        margin-bottom: .5em;
+    }
+
+    #leftSidebarPanel, #rightSidebarPanel {
+        margin-bottom: 1em;
+        float: unset;
+        width: unset;
+    }
+
+    #news .sideContentContainer {
+        width: 90vw;
+        margin: auto;
+    }
+
+    body:not(#news) #rightSidebarPanel .sideContent {
+        text-align: right;
+        margin-right: 5vw;
+        margin-left: 30vw;
+    }
+
+    #leftSidebarPanel .sideContent {
+        text-align: left;
+        margin-right: 15vw;
+        margin-left: 5vw;
+    }
+
+    div#content, footer {
+        width: 90vw;
+        margin: auto;
+    }
+
+    #content .ad, #rightSidebarPanel .ad {
+        display: none;
+    }
+
+    .top {
+        width: 100%;
+    }
+
+    footer span {
+        display: block;
+    }
+
+        footer span a {
+            display: inline-block;
+            margin: auto;
+        }
+
+        footer span a {
+            border-bottom: solid 2px;
+            margin-bottom: .75em;
+            padding-bottom: .25em;
+        }
+}
+
+@media screen and (max-width: 499px) {
+    h1 {
+        text-align: center;
+    }
+
+    header {
+        position: relative;
+    }
+
+        header nav {
+            margin-bottom: 5em;
+            z-index: 5;
+        }
+
+        header:after {
+            content: "";
+            display: block;
+            width: 5vw;
+            position: absolute;
+            height: 12%;
+            background: linear-gradient(rgb(255,235,60),rgba(255, 235, 60, 1), rgba(255,235,60,.25));
+            bottom: -12%;
+            left: 50%;
+            box-shadow: 8px -3px 4px -7px rgba(0,0,0,.5);
+            z-index: 10;
+        }
+
+    body:not(#news) #rightSidebarPanel .sideContentContainer {
+        margin-left: 0;
+    }
+
+    body:not(#news) #rightSidebarPanel .sideContent {
+        text-align: left;
+        margin-right: 2vw;
+        margin-left: 2vw;
+    }
+
+    .sideContentContainer {
+        border-left: none;
+        border-right: none;
+    }
+
+    #content table {
+        width: 98%;
+        box-shadow: 1px 2px 8px 1px rgba(0,0,0,.4);
+    }
+
+        #content table thead {
+            display: none;
+        }
+
+    #upr #content table thead {
+        display: table;
+        width: 100%;
+    }
+
+        #upr #content table thead tr {
+            display: table-row;
+        }
+
+            #upr #content table thead tr th {
+                display: table-cell;
+                width: 33%;
+                background: rgb(200,200,200);
+            }
+
+                #upr #content table thead tr th:nth-last-of-type(n+4) {
+                    display: none !important;
+                }
+
+    body#standings #content table thead tr:first-of-type {
+        display: block;
+        background: white;
+    }
+
+    #content table, #content table tbody, #content table tr, #content table td, #content table th {
+        display: block;
+        border: none;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    #content table thead, #content table tbody, #content table tr, #content table td, #content table th {
+        width: 100%;
+    }
+
+    #content table td:not(:first-of-type):before {
+        content: attr(data-col) ": ";
+        font-weight: bold;
+    }
+
+    #upr #content table td:nth-of-type(3):before, #upr #content table td:nth-of-type(4):before, #upr #content table td:nth-of-type(5):before {
+        content: unset;
+        background: white;
+    }
+
+    #upr #content table td:nth-of-type(3):before {
+        content: "Opponent Record: ";
+        background: white;
+    }
+
+    #upr #content table td:nth-of-type(3), #upr #content table td:nth-of-type(4), #upr #content table td:nth-of-type(5) {
+        display: inline-block;
+        width: auto;
+        background: white;
+    }
+
+    #content tr.future td:last-of-type, #content tr.future td:nth-last-of-type(2) {
+        display: none;
+    }
+
+    #viewPrevious ul li {
+        display: inline-block;
+        margin: 1em;
+    }
+
+    #teams dl.animated dd.show {
+        width: 45%;
+        margin: .5em 2%;
+    }
+
+    #standings #content table thead, #standings #content table thead tr, #standings #content table thead th.division {
+        display: block;
+        text-align: left;
+        background: rgb(240,240,240);
+    }
+
+    #standings #content table thead {
+        padding: 6px 1%;
+        width: 98%;
+    }
+
+        #standings #content table thead th {
+            display: none;
+        }
+}
+
+@media screen and (max-width: 380px) {
+    #teams dl.animated dd.show {
+        width: 90%;
+        display: block;
+        margin: 1em auto;
+    }
+}
+
+#error #content {
+    width: 96%;
+    text-align: center;
+}
